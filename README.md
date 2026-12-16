@@ -1,0 +1,72 @@
+# 나를 소개하는 웹페이지
+
+순수 HTML, CSS, JavaScript로 만든 반응형 포트폴리오 웹사이트입니다.
+
+## 🌐 배포 URL
+
+https://moonlightleft-lab.github.io/1-1/
+
+## 📋 프로젝트 소개
+
+이 프로젝트는 다음을 학습하기 위해 만들었습니다:
+- HTML 시맨틱 태그와 구조 설계
+- CSS Flexbox/Grid를 이용한 반응형 레이아웃
+- JavaScript DOM 조작과 이벤트 처리
+- 비동기 처리 (fetch, async/await)
+- 외부 API 연동 (GitHub API)
+- 상태 관리와 localStorage
+
+## ✨ 주요 기능
+
+### 1. 반응형 디자인
+- 모바일, 태블릿, 데스크톱 모두 최적화
+- 모바일에서 햄버거 메뉴 활성화
+
+### 2. 다크 모드
+- 🌙 버튼으로 테마 전환
+- localStorage에 설정 저장 (새로고침 후에도 유지)
+
+### 3. 부드러운 스크롤
+- 네비게이션 메뉴 클릭 시 부드럽게 이동
+- 스크롤 애니메이션
+
+### 4. GitHub API 연동
+- 본인의 GitHub 저장소 목록을 자동으로 가져옴
+- 프로젝트 카드에 별 개수, 포크 수 표시
+- 로딩/성공/에러/빈 상태 UI 처리
+
+### 5. 폼 유효성 검사
+- 이름, 이메일, 메시지 필드 검증
+- 이메일 형식 확인
+- 에러 메시지 표시
+
+### 6. 스크롤 탑 버튼
+- 300px 이상 스크롤 시 나타남
+- 클릭하면 맨 위로 부드럽게 이동
+
+## 🛠 사용 기술
+
+- **HTML5** - 시맨틱 마크업
+- **CSS3** - Flexbox, Grid, 미디어 쿼리, CSS 변수
+- **JavaScript (ES6+)** - 화살표 함수, async/await, 구조분해 할당
+- **GitHub API** - 저장소 데이터 조회
+- **GitHub Pages** - 배포
+
+## 📁 프로젝트 구조
+
+
+## 🎯 배운 핵심 개념
+
+### 1. 이벤트 → 상태 → 렌더링 흐름
+사용자가 버튼을 클릭하면:
+1. 이벤트 리스너가 감지
+2. 상태 변수(isDarkMode, isMenuOpen 등)가 변경
+3. DOM이 업데이트되어 화면이 변함
+
+### 2. 비동기 처리 (fetch & async/await)
+```javascript
+async function fetchProjects() {
+    const response = await fetch(url);  // API 응답 대기
+    const repos = await response.json(); // 데이터 파싱
+    // 화면 업데이트
+}
