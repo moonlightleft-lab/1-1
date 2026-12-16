@@ -99,8 +99,7 @@ css/style.css의 CSS 변수 섹션:
 복사
 📸 스크린샷
 데스크톱 (라이트 모드)
-[여기에 데스크톱 라이트 모드 스크린샷 추가]
-
+<img width="1216" height="673" alt="스크린샷 라이트모드" src="https://github.com/user-attachments/assets/cb6c1981-6e33-4592-903b-ba60d5688dc1" />
 데스크톱 (다크 모드)
 [여기에 데스크톱 다크 모드 스크린샷 추가]
 
