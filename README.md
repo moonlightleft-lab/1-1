@@ -70,3 +70,39 @@ async function fetchProjects() {
     const repos = await response.json(); // 데이터 파싱
     // 화면 업데이트
 }
+3. 상태 관리
+let isDarkMode = localStorage.getItem('theme') === 'dark';
+// 상태 저장 → localStorage에 기록 → 다음 방문 시 복원
+복사
+4. DOM 조작
+document.querySelector('.hamburger').addEventListener('click', toggleMenu);
+navMenu.classList.toggle('active');  // 클래스 추가/제거로 스타일 변경
+복사
+📱 반응형 브레이크포인트
+모바일: 480px 이하
+태블릿: 768px 이하
+데스크톱: 1024px 이상
+🔧 커스터마이징
+GitHub 사용자명 변경
+js/script.js의 15줄:
+
+const username = 'your-github-username'; // 본인의 사용자명으로 변경
+복사
+색상 변경
+css/style.css의 CSS 변수 섹션:
+
+:root {
+    --primary-color: #2563eb;    /* 주 색상 */
+    --secondary-color: #64748b;  /* 보조 색상 */
+    /* ... */
+}
+복사
+📸 스크린샷
+데스크톱 (라이트 모드)
+[여기에 데스크톱 라이트 모드 스크린샷 추가]
+
+데스크톱 (다크 모드)
+[여기에 데스크톱 다크 모드 스크린샷 추가]
+
+모바일
+[여기에 모바일 스크린샷 추가]
