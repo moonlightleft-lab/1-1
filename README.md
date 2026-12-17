@@ -70,6 +70,24 @@ async function fetchProjects() {
     const repos = await response.json(); // 데이터 파싱
     // 화면 업데이트
 }
+### 3. Flexbox vs Grid - 선택 기준
+
+이 프로젝트에서 두 레이아웃 방식을 구분해 사용했습니다:
+
+**Flexbox (1차원 - 한 줄 방향)**
+- 용도: 헤더 네비게이션, 버튼 그룹 정렬
+- 특징: 왼쪽↔오른쪽, 위↓아래 중 **한 방향만** 정렬
+- 예시: `display: flex; justify-content: space-between;` (로고 왼쪽, 메뉴 오른쪽)
+
+**Grid (2차원 - 행과 열)**
+- 용도: Projects 카드 배치
+- 특징: 가로×세로 **동시에** 정렬 가능, 반응형 자동 배치
+- 예시: `display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));`
+
+**선택 기준:**
+- 한 방향 정렬만 필요? → Flexbox
+- 가로×세로 모두 조정해야 함? → Grid
+
 3. 상태 관리
 let isDarkMode = localStorage.getItem('theme') === 'dark';
 // 상태 저장 → localStorage에 기록 → 다음 방문 시 복원
