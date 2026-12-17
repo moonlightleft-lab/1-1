@@ -1,6 +1,8 @@
-// ===== 상태 변수 =====
-let isDarkMode = localStorage.getItem('theme') === 'dark';
-let isMenuOpen = false;
+// ===== 상태 변수 (STATE 객체로 중앙관리) =====
+const state = {
+  isDarkMode: localStorage.getItem('theme') === 'dark',
+  isMenuOpen: false
+};
 
 // ===== DOM 요소 선택 =====
 const themeToggle = document.querySelector('.theme-toggle');
@@ -14,7 +16,7 @@ const projectsContainer = document.querySelector('#projects-container');
 // ===== 1단계: 초기화 함수 =====
 function init() {
     // 저장된 다크 모드 설정 불러오기
-    if (isDarkMode) {
+    if (state.isDarkMode) {
         document.documentElement.setAttribute('data-theme', 'dark');
         themeToggle.textContent = '☀️';
     } else {
@@ -40,7 +42,7 @@ function attachEventListeners() {
     // 네비게이션 링크 클릭 시 메뉴 닫기
     navMenu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-            if (isMenuOpen) {
+            if (state.isMenuOpen) {
                 toggleMenu();
             }
         });
@@ -58,9 +60,9 @@ function attachEventListeners() {
 
 // ===== 3단계: 다크 모드 토글 =====
 function toggleTheme() {
-    isDarkMode = !isDarkMode;  // 상태 반전 (true ↔ false)
+    state.isDarkMode = !state.isDarkMode;  // 상태 반전 (true ↔ false)
 
-    if (isDarkMode) {
+    if (state.isDarkMode) {
         document.documentElement.setAttribute('data-theme', 'dark');
         themeToggle.textContent = '☀️';
         localStorage.setItem('theme', 'dark');
@@ -73,7 +75,7 @@ function toggleTheme() {
 
 // ===== 4단계: 햄버거 메뉴 토글 =====
 function toggleMenu() {
-    isMenuOpen = !isMenuOpen;  // 상태 반전
+    state.isMenuOpen = !state.isMenuOpen;  // 상태 반전
 
     hamburger.classList.toggle('active');
     navMenu.classList.toggle('active');
@@ -127,7 +129,10 @@ async function fetchProjects() {
         }
 
         // 성공 상태: 카드 렌더링
-        projectsContainer.innerHTML = repos.map(repo => `
+        projectsContainer.innerHTML = repos
+            .filter(repo => !repo.fork)  // 포크 저장소 제외
+            .map(repo => `
+
             <div class="project-card">
                 <h3>${repo.name}</h3>
                 <p>${repo.description || '설명 없음'}</p>
