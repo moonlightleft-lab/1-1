@@ -17,11 +17,11 @@ const projectsContainer = document.querySelector('#projects-container');
 function init() {
     // 저장된 다크 모드 설정 불러오기
     if (state.isDarkMode) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeToggle.textContent = '☀️';
+    document.documentElement.classList.add('dark');
+    themeToggle.textContent = '☀️';
     } else {
-        document.documentElement.removeAttribute('data-theme');
-        themeToggle.textContent = '🌙';
+    document.documentElement.classList.remove('dark');
+    themeToggle.textContent = '🌙';
     }
 
     // GitHub API에서 프로젝트 데이터 가져오기
@@ -60,14 +60,14 @@ function attachEventListeners() {
 
 // ===== 3단계: 다크 모드 토글 =====
 function toggleTheme() {
-    state.isDarkMode = !state.isDarkMode;  // 상태 반전 (true ↔ false)
+    state.isDarkMode = !state.isDarkMode;
 
     if (state.isDarkMode) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.classList.add('dark');
         themeToggle.textContent = '☀️';
         localStorage.setItem('theme', 'dark');
     } else {
-        document.documentElement.removeAttribute('data-theme');
+        document.documentElement.classList.remove('dark');
         themeToggle.textContent = '🌙';
         localStorage.setItem('theme', 'light');
     }

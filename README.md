@@ -78,6 +78,46 @@ let isDarkMode = localStorage.getItem('theme') === 'dark';
 document.querySelector('.hamburger').addEventListener('click', toggleMenu);
 navMenu.classList.toggle('active');  // 클래스 추가/제거로 스타일 변경
 복사
+
+## 📱 모바일 퍼스트 설계
+
+이 프로젝트는 **모바일 먼저 설계(Mobile-First)** 방식으로 작성되었습니다.
+
+### 모바일 퍼스트란?
+- 먼저 모바일(작은 화면) 기준으로 CSS를 작성
+- 그 다음 미디어 쿼리로 태블릿, 데스크톱을 추가
+- 반대 방식(데스크톱 먼저)보다 효율적
+
+### 왜 모바일 퍼스트를 선택했나?
+1. **성능 최적화** - 모바일용 최소 스타일만 로드, 큰 화면에서 추가 스타일만 적용
+2. **사용자 중심** - 전 세계 웹 사용자의 60% 이상이 모바일 사용
+3. **반응형 설계가 쉬움** - 작은 것에서 큰 것으로 추가하는 게 뺄 때보다 쉬움
+4. **유지보수 용이** - 기본 스타일을 건드리지 않고 추가만 하면 됨
+
+### 이 프로젝트의 모바일 퍼스트 예시
+```css
+/* 먼저: 모바일 기본 스타일 */
+body {
+    font-size: 1rem;
+    padding: 1rem;
+}
+
+/* 그 다음: 태블릿에서 추가 */
+@media (min-width: 768px) {
+    body {
+        font-size: 1.1rem;
+        padding: 2rem;
+    }
+}
+
+/* 마지막: 데스크톱에서 추가 */
+@media (min-width: 1024px) {
+    body {
+        font-size: 1.2rem;
+        padding: 3rem;
+    }
+}
+
 📱 반응형 브레이크포인트
 모바일: 480px 이하
 태블릿: 768px 이하
@@ -96,8 +136,7 @@ css/style.css의 CSS 변수 섹션:
     --secondary-color: #64748b;  /* 보조 색상 */
     /* ... */
 }
-복사
-<<<<<<< HEAD
+
 ## 📸 스크린샷
 
 ### 라이트 모드
@@ -108,16 +147,3 @@ css/style.css의 CSS 변수 섹션:
 
 ### 모바일
 ![모바일 화면](./images/스크린샷\ 모바일.png)
-=======
-📸 스크린샷
-데스크톱 (라이트 모드)
-![스크린샷 라이트모드](https://github.com/user-attachments/assets/cb6c1981-6e33-4592-903b-ba60d5688dc1)
-
-
-데스크톱 (다크 모드)
-<img width="1237" height="689" alt="스크린샷 다크모드" src="https://github.com/user-attachments/assets/9d254214-db42-4357-82be-18a2dd59fa9e" />
-
-
-모바일
-[여기에 모바일 스크린샷 추가]
->>>>>>> 1f52a634d60314fdb8102639ff9a782196b00763
