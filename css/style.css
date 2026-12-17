@@ -1,32 +1,59 @@
-/* CSS 변수 정의 */
+/* ==========================================================
+   작성 순서 (모바일 퍼스트)
+   1. CSS 변수 (라이트 :root / 다크 [data-theme="dark"])
+   2. 기본 스타일 = 모바일 (0 ~ 767px)
+   3. @media (min-width: 768px)  - 태블릿
+   4. @media (min-width: 1024px) - 데스크톱
+   ========================================================== */
+
+/* ===== 1. CSS 변수 ===== */
 :root {
+    /* 색상 */
     --primary-color: #2563eb;
     --secondary-color: #64748b;
     --text-color: #1e293b;
     --bg-color: #ffffff;
+    --header-scrolled-bg: #f1f5f9;             /* 스크롤 시 네비게이션 배경 */
     --border-color: #e2e8f0;
+    --error-color: #ef4444;
+    --success-color: #16a34a;
+    --on-primary-color: #ffffff;               /* primary 배경 위 글자색 */
+    --focus-ring: rgba(37, 99, 235, 0.15);     /* 입력창 포커스 테두리 */
+
+    /* 효과 */
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 12px rgba(0, 0, 0, 0.2);
     --transition: all 0.3s ease;
-    
-    /* 폰트 변수 */
+
+    /* 폰트 */
     --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --font-size-base: 1rem;
     --font-size-large: 1.5rem;
     --font-size-xl: 2rem;
     --line-height: 1.6;
+
+    /* 간격 */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    --radius: 0.5rem;
 }
 
-/* 다크 모드 CSS 변수 */
-html.dark {
+/* 다크 모드: 같은 변수에 값만 덮어쓰기 */
+[data-theme="dark"] {
     --primary-color: #60a5fa;
     --secondary-color: #cbd5e1;
     --text-color: #f1f5f9;
     --bg-color: #0f172a;
+    --header-scrolled-bg: #1e293b;
     --border-color: #334155;
+    --success-color: #4ade80;
+    --focus-ring: rgba(96, 165, 250, 0.25);
 }
 
-
-/* 기본 스타일 */
+/* ===== 2. 기본 스타일 = 모바일 ===== */
 * {
     margin: 0;
     padding: 0;
@@ -38,11 +65,12 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height);
     color: var(--text-color);
     background-color: var(--bg-color);
     transition: var(--transition);
-    line-height: 1.6;
 }
 
 /* 헤더 & 네비게이션 */
@@ -55,25 +83,59 @@ header {
     transition: var(--transition);
 }
 
+/* 60px 이상 스크롤 시 배경색 변경 + 그림자 */
+header.scrolled {
+    background-color: var(--header-scrolled-bg);
+    box-shadow: var(--shadow);
+}
+
 nav {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* 로고 왼쪽, 메뉴 오른쪽 */
     align-items: center;
-    padding: 1rem 2rem;
+    padding: 0.75rem var(--space-sm);
     max-width: 1200px;
     margin: 0 auto;
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: bold;
     color: var(--primary-color);
 }
 
+/* 모바일: 메뉴 숨김 (햄버거 클릭 시 펼침) */
 .nav-menu {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
     display: flex;
+    flex-direction: column;
     list-style: none;
-    gap: 2rem;
+    gap: 0;
+    background-color: inherit;
+    max-height: 0;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+header .nav-menu {
+    background-color: var(--bg-color);
+}
+
+header.scrolled .nav-menu {
+    background-color: var(--header-scrolled-bg);
+}
+
+.nav-menu.active {
+    max-height: 300px;
+    box-shadow: var(--shadow);
+}
+
+.nav-menu li {
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .nav-menu a {
@@ -86,8 +148,9 @@ nav {
     color: var(--primary-color);
 }
 
+/* 모바일: 햄버거 버튼 표시 */
 .hamburger {
-    display: none;
+    display: flex;
     flex-direction: column;
     background: none;
     border: none;
@@ -117,7 +180,7 @@ nav {
 .theme-toggle {
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: var(--font-size-large);
     cursor: pointer;
     transition: var(--transition);
 }
@@ -126,27 +189,21 @@ nav {
     transform: rotate(20deg);
 }
 
-/* 헤더 스크롤 시 배경색 변경 */
-header.scrolled {
-    background-color: var(--bg-color);
-    box-shadow: var(--shadow);
-}
-
 /* 메인 콘텐츠 */
 main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 var(--space-sm);
 }
 
 section {
-    padding: 4rem 0;
+    padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--border-color);
 }
 
 section h2 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
+    font-size: 1.3rem;
+    margin-bottom: var(--space-lg);
     text-align: center;
 }
 
@@ -161,37 +218,38 @@ section h2 {
 }
 
 #hero h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-sm);
     color: var(--primary-color);
 }
 
 #hero p {
-    font-size: 1.2rem;
+    font-size: var(--font-size-base);
     color: var(--secondary-color);
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-lg);
 }
 
+/* 모바일: 버튼 세로 배치 */
 .cta-buttons {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
     justify-content: center;
 }
 
 .btn {
-    padding: 0.75rem 2rem;
-    border-radius: 0.5rem;
-    text-decoration: none;
-    font-weight: bold;
-    transition: var(--transition);
-    border: none;
-    cursor: pointer;
     display: inline-block;
-}
-
-.btn {
+    width: 100%;
+    padding: 0.75rem var(--space-lg);
+    border: none;
+    border-radius: var(--radius);
     background-color: var(--primary-color);
-    color: white;
+    color: var(--on-primary-color);
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
 }
 
 .btn:hover {
@@ -205,17 +263,20 @@ section h2 {
     border: 2px solid var(--primary-color);
 }
 
-/* About 섹션 */
+/* About 섹션 - 모바일: 세로 배치 */
 #about {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: var(--space-lg);
 }
 
 .about-content {
     display: flex;
-    gap: 2rem;
+    flex-direction: column;
     align-items: center;
+    gap: var(--space-lg);
+    text-align: center;
 }
 
 .about-content img {
@@ -234,13 +295,13 @@ section h2 {
 .skills-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1.5rem;
+    gap: var(--space-md);
 }
 
 .skill-item {
-    padding: 1.5rem;
+    padding: var(--space-md);
     background-color: var(--border-color);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     text-align: center;
     font-weight: bold;
     transition: var(--transition);
@@ -248,39 +309,48 @@ section h2 {
 
 .skill-item:hover {
     background-color: var(--primary-color);
-    color: white;
+    color: var(--on-primary-color);
     transform: translateY(-5px);
 }
 
-/* Projects 섹션 */
+/* Projects 섹션 - Grid (auto-fit + minmax)
+   모바일에서는 화면 폭이 300px 미만이어도 넘치지 않도록 min()으로 제한 */
 #projects-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-lg);
 }
 
 .project-card {
     background-color: var(--border-color);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
+    border-radius: var(--radius);
+    padding: var(--space-md);
     box-shadow: var(--shadow);
     transition: var(--transition);
 }
 
 .project-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-hover);
 }
 
 .project-card h3 {
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.project-card h3 a {
     color: var(--primary-color);
+    text-decoration: none;
+}
+
+.project-card h3 a:hover {
+    text-decoration: underline;
 }
 
 .project-card p {
     color: var(--secondary-color);
     font-size: 0.9rem;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-sm);
 }
 
 .project-stats {
@@ -290,21 +360,49 @@ section h2 {
     color: var(--secondary-color);
 }
 
-.loading {
+/* API 상태별 UI (Grid 전체 폭 차지) */
+.loading,
+.empty-state,
+.error-state {
+    grid-column: 1 / -1;
     text-align: center;
+    padding: var(--space-lg);
+}
+
+.loading,
+.empty-state {
     color: var(--secondary-color);
+}
+
+.spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--space-xs);
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .error-state {
-    text-align: center;
-    color: #ef4444;
-    padding: 2rem;
+    color: var(--error-color);
 }
 
-.empty-state {
-    text-align: center;
+.error-detail {
+    font-size: 0.9rem;
     color: var(--secondary-color);
-    padding: 2rem;
+    margin: var(--space-xs) 0 var(--space-sm);
+}
+
+.retry-btn {
+    width: auto;
 }
 
 /* Contact 폼 */
@@ -314,13 +412,13 @@ section h2 {
 }
 
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-md);
     position: relative;
 }
 
 label {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-xs);
     font-weight: bold;
 }
 
@@ -329,7 +427,7 @@ textarea {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     font-family: inherit;
     color: var(--text-color);
     background-color: var(--bg-color);
@@ -340,7 +438,7 @@ input:focus,
 textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 textarea {
@@ -350,34 +448,46 @@ textarea {
 
 .error-message {
     display: block;
-    color: #ef4444;
+    color: var(--error-color);
     font-size: 0.875rem;
     margin-top: 0.25rem;
 }
 
 .form-group.error input,
 .form-group.error textarea {
-    border-color: #ef4444;
+    border-color: var(--error-color);
 }
 
 #contact form .btn {
     width: 100%;
-    padding: 1rem;
+    padding: var(--space-sm);
+}
+
+.form-success {
+    display: none;
+    margin-top: var(--space-sm);
+    color: var(--success-color);
+    font-weight: bold;
+    text-align: center;
+}
+
+.form-success.show {
+    display: block;
 }
 
 /* Footer */
 footer {
     background-color: var(--border-color);
-    padding: 2rem;
+    padding: var(--space-lg);
     text-align: center;
     color: var(--secondary-color);
 }
 
 .social-links {
-    margin-top: 1rem;
+    margin-top: var(--space-sm);
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: var(--space-lg);
 }
 
 .social-links a {
@@ -390,22 +500,22 @@ footer {
     text-decoration: underline;
 }
 
-/* 스크롤 탑 버튼 */
+/* 스크롤 탑 버튼 - 모바일: 작게 */
 .scroll-top {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    width: 50px;
-    height: 50px;
+    bottom: var(--space-sm);
+    right: var(--space-sm);
+    width: 40px;
+    height: 40px;
     background-color: var(--primary-color);
-    color: white;
+    color: var(--on-primary-color);
     border: none;
     border-radius: 50%;
     cursor: pointer;
     display: none;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: var(--font-size-large);
     transition: var(--transition);
     z-index: 99;
 }
@@ -419,103 +529,129 @@ footer {
     display: flex;
 }
 
-/* 반응형 디자인 */
-@media (max-width: 768px) {
-    nav {
-        padding: 1rem;
+/* 스크롤 애니메이션 (JS가 .reveal 추가 → 화면에 20% 보이면 .visible 추가) */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* 움직임 줄이기 설정을 켠 사용자는 애니메이션 없이 표시 */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    .nav-menu {
-        position: absolute;
-        top: 60px;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        background-color: var(--bg-color);
-        list-style: none;
-        gap: 0;
-        max-height: 0;
-        overflow: hidden;
-        transition: var(--transition);
-    }
-
-    .nav-menu.active {
-        max-height: 300px;
-    }
-
-    .nav-menu li {
-        padding: 1rem;
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .hamburger {
-        display: flex;
-    }
-
-    #hero h1 {
-        font-size: 2rem;
-    }
-
-    #hero p {
-        font-size: 1rem;
-    }
-
-    .cta-buttons {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .btn {
-        width: 100%;
-    }
-
-    #about {
-        flex-direction: column;
-    }
-
-    .about-content {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    section h2 {
-        font-size: 1.5rem;
-    }
-
-    #projects-container {
-        grid-template-columns: 1fr;
-    }
-
-    .scroll-top {
-        bottom: 1rem;
-        right: 1rem;
-        width: 40px;
-        height: 40px;
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }
 
-@media (max-width: 480px) {
-    main {
-        padding: 0 1rem;
-    }
-
+/* ===== 3. 태블릿 (768px 이상): 가로 메뉴, 카드 2열, 가로 배치 ===== */
+@media (min-width: 768px) {
     nav {
-        padding: 0.75rem;
+        padding: var(--space-sm) var(--space-lg);
     }
 
     .logo {
-        font-size: 1.2rem;
+        font-size: var(--font-size-large);
     }
 
-    .cta-buttons {
-        flex-direction: column;
+    /* 햄버거 → 가로 메뉴 */
+    .hamburger {
+        display: none;
+    }
+
+    .nav-menu,
+    .nav-menu.active {
+        position: static;
+        flex-direction: row;
+        gap: var(--space-md);
+        max-height: none;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    header .nav-menu,
+    header.scrolled .nav-menu {
+        background-color: transparent;
+    }
+
+    .nav-menu li {
+        padding: 0;
+        border-bottom: none;
+    }
+
+    main {
+        padding: 0 var(--space-lg);
     }
 
     section {
-        padding: 2rem 0;
+        padding: var(--space-xl) 0;
     }
 
     section h2 {
-        font-size: 1.3rem;
+        font-size: var(--font-size-large);
+    }
+
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+
+    /* 버튼 가로 배치 */
+    .cta-buttons {
+        flex-direction: row;
+    }
+
+    .btn {
+        width: auto;
+    }
+
+    /* About 가로 배치 */
+    #about {
+        flex-direction: row;
+    }
+
+    .about-content {
+        flex-direction: row;
+        text-align: left;
+    }
+}
+
+/* ===== 4. 데스크톱 (1024px 이상): 큰 제목, 넓은 간격, 카드 3열 ===== */
+@media (min-width: 1024px) {
+    .nav-menu,
+    .nav-menu.active {
+        gap: var(--space-lg);
+    }
+
+    section h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    #hero h1 {
+        font-size: 3rem;
+    }
+
+    #hero p {
+        font-size: 1.2rem;
+    }
+
+    #projects-container {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .scroll-top {
+        bottom: var(--space-lg);
+        right: var(--space-lg);
+        width: 50px;
+        height: 50px;
     }
 }
