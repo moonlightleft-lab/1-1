@@ -30,6 +30,12 @@ https://moonlightleft-lab.github.io/1-1/
 - 네비게이션 메뉴 클릭 시 부드럽게 이동
 - 스크롤 애니메이션
 
+**구현 방식:**
+- 메뉴 클릭 → `window.scrollTo({ top: 0, behavior: 'smooth' });` 실행
+- IntersectionObserver로 화면에 나타나는 요소에 애니메이션 적용
+- 트리거: 요소가 화면의 20% 이상 보일 때
+
+
 ### 4. GitHub API 연동
 - 본인의 GitHub 저장소 목록을 자동으로 가져옴
 - 프로젝트 카드에 별 개수, 포크 수 표시
@@ -213,6 +219,26 @@ if (!response.ok) {  // 200번대가 아니면
 try {
     // ...
 } catch (error) {  // 위의
+
+### 5. 이벤트 리스너 분리와 관리
+
+**왜 각 기능별로 리스너를 분리했을까?**
+
+```javascript
+// ✅ 좋은 방식: 각 기능별로 명확하게 분리
+themeToggle.addEventListener('click', toggleTheme);        // 다크 모드
+hamburger.addEventListener('click', toggleMenu);           // 햄버거 메뉴
+scrollTopBtn.addEventListener('click', scrollToTop);       // 스크롤 탑
+window.addEventListener('scroll', handleScroll);           // 스크롤 이벤트
+
+// ❌ 나쁜 방식: 모두 한곳에 뭉쳐있으면
+document.addEventListener('click', (e) => {
+    if (e.target === themeToggle) { ... }
+    if (e.target === hamburger) { ... }
+    if (e.target === scrollTopBtn) { ... }
+    // 복잡하고 버그 찾기 어려움
+});
+
 
 3. 상태 관리
 let isDarkMode = localStorage.getItem('theme') === 'dark';
