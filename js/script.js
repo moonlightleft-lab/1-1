@@ -1,7 +1,18 @@
 // ===== 상태 변수 (STATE 객체로 중앙관리) =====
 const state = {
   isDarkMode: localStorage.getItem('theme') === 'dark',
-  isMenuOpen: false
+  isMenuOpen: false,
+  // 폼 상태 추가
+  formData: {
+    name: '',
+    email: '',
+    message: ''
+  },
+  formErrors: {
+    name: null,
+    email: null,
+    message: null
+  }
 };
 
 // ===== DOM 요소 선택 =====
@@ -12,6 +23,9 @@ const scrollTopBtn = document.querySelector('.scroll-top');
 const header = document.querySelector('header');
 const contactForm = document.querySelector('#contact-form');
 const projectsContainer = document.querySelector('#projects-container');
+const nameInput = document.querySelector('#name');
+const emailInput = document.querySelector('#email');
+const messageInput = document.querySelector('#message');
 
 // ===== 1단계: 초기화 함수 =====
 function init() {
@@ -56,6 +70,28 @@ function attachEventListeners() {
 
     // 폼 제출
     contactForm.addEventListener('submit', handleFormSubmit);
+
+    // ===== NEW: 폼 필드 실시간 검증 =====
+    // 이름 필드: input + blur 이벤트
+    nameInput.addEventListener('input', (e) => {
+        state.formData.name = e.target.value;
+        validateName();
+    });
+    nameInput.addEventListener('blur', validateName);
+
+    // 이메일 필드: input + blur 이벤트
+    emailInput.addEventListener('input', (e) => {
+        state.formData.email = e.target.value;
+        validateEmail();
+    });
+    emailInput.addEventListener('blur', validateEmail);
+
+    // 메시지 필드: input + blur 이벤트
+    messageInput.addEventListener('input', (e) => {
+        state.formData.message = e.target.value;
+        validateMessage();
+    });
+    messageInput.addEventListener('blur', validateMessage);
 }
 
 // ===== 3단계: 다크 모드 토글 =====
@@ -102,6 +138,7 @@ function handleScroll() {
 function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 // ===== 7단계: GitHub API에서 프로젝트 가져오기 =====
 async function fetchProjects() {
     const username = 'moonlightleft-lab';  // 본인의 GitHub 사용자명으로 바꾸세요
@@ -132,7 +169,6 @@ async function fetchProjects() {
         projectsContainer.innerHTML = repos
             .filter(repo => !repo.fork)  // 포크 저장소 제외
             .map(repo => `
-
             <div class="project-card">
                 <h3>${repo.name}</h3>
                 <p>${repo.description || '설명 없음'}</p>
@@ -149,7 +185,7 @@ async function fetchProjects() {
             <div class="error-state">
                 <p>프로젝트를 불러올 수 없습니다.</p>
                 <p style="font-size: 0.9rem; color: var(--secondary-color);">${error.message}</p>
-                <button class="btn" onclick="location.reload()">다시 시도</button>
+                <button class="btn" onclick="fetchProjects()">다시 시도</button>
             </div>
         `;
     }
@@ -159,46 +195,99 @@ async function fetchProjects() {
 function handleFormSubmit(event) {
     event.preventDefault();  // 기본 동작(페이지 새로고침) 방지
 
-    // 입력값 가져오기
-    const name = document.querySelector('#name').value.trim();
-    const email = document.querySelector('#email').value.trim();
-    const message = document.querySelector('#message').value.trim();
-
-    // 유효성 검사
-    let isValid = true;
-
-    // 이름 검사
-    if (!name) {
-        showError('name', '이름을 입력해주세요.');
-        isValid = false;
-    } else {
-        clearError('name');
-    }
-
-    // 이메일 검사
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email) {
-        showError('email', '이메일을 입력해주세요.');
-        isValid = false;
-    } else if (!emailRegex.test(email)) {
-        showError('email', '유효한 이메일 형식이 아닙니다.');
-        isValid = false;
-    } else {
-        clearError('email');
-    }
-
-    // 메시지 검사
-    if (!message) {
-        showError('message', '메시지를 입력해주세요.');
-        isValid = false;
-    } else {
-        clearError('message');
-    }
+    // 모든 필드 검증
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isMessageValid = validateMessage();
 
     // 모두 유효하면 성공 메시지
-    if (isValid) {
+    if (isNameValid && isEmailValid && isMessageValid) {
         alert('메시지가 전송되었습니다!');
         contactForm.reset();
+        // 에러 상태 초기화
+        state.formErrors = { name: null, email: null, message: null };
+        clearAllErrors();
+    }
+}
+
+// ===== NEW: 실시간 검증 함수들 =====
+/**
+ * 이름 필드 검증
+ * 조건: 1글자 이상
+ * @returns {boolean} 유효 여부
+ */
+function validateName() {
+    const name = state.formData.name.trim();
+
+    if (!name) {
+        state.formErrors.name = '이름을 입력해주세요.';
+        renderFormError('name');
+        return false;
+    } else {
+        state.formErrors.name = null;
+        clearError('name');
+        return true;
+    }
+}
+
+/**
+ * 이메일 필드 검증
+ * 조건: 1. 입력 필수 / 2. 유효한 이메일 형식
+ * @returns {boolean} 유효 여부
+ */
+function validateEmail() {
+    const email = state.formData.email.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!email) {
+        state.formErrors.email = '이메일을 입력해주세요.';
+        renderFormError('email');
+        return false;
+    } else if (!emailRegex.test(email)) {
+        state.formErrors.email = '유효한 이메일 형식이 아닙니다.';
+        renderFormError('email');
+        return false;
+    } else {
+        state.formErrors.email = null;
+        clearError('email');
+        return true;
+    }
+}
+
+/**
+ * 메시지 필드 검증
+ * 조건: 1글자 이상
+ * @returns {boolean} 유효 여부
+ */
+function validateMessage() {
+    const message = state.formData.message.trim();
+
+    if (!message) {
+        state.formErrors.message = '메시지를 입력해주세요.';
+        renderFormError('message');
+        return false;
+    } else {
+        state.formErrors.message = null;
+        clearError('message');
+        return true;
+    }
+}
+
+// ===== NEW: 렌더링 함수 (상태 → UI) =====
+/**
+ * 폼 에러 UI 표시
+ * 상태의 formErrors를 DOM에 반영
+ * @param {string} fieldId - 필드 ID (name, email, message)
+ */
+function renderFormError(fieldId) {
+    const field = document.querySelector(`#${fieldId}`);
+    const errorEl = document.querySelector(`#${fieldId}-error`);
+    const formGroup = field.closest('.form-group');
+
+    if (state.formErrors[fieldId]) {
+        formGroup.classList.add('error');
+        errorEl.textContent = state.formErrors[fieldId];
+        errorEl.style.display = 'block';
     }
 }
 
@@ -219,6 +308,13 @@ function clearError(fieldId) {
 
     formGroup.classList.remove('error');
     errorEl.textContent = '';
+    errorEl.style.display = 'none';
+}
+
+function clearAllErrors() {
+    clearError('name');
+    clearError('email');
+    clearError('message');
 }
 
 // ===== 10단계: 페이지 로드 시 초기화 =====
