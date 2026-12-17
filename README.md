@@ -63,6 +63,25 @@ https://moonlightleft-lab.github.io/1-1/
 2. 상태 변수(isDarkMode, isMenuOpen 등)가 변경
 3. DOM이 업데이트되어 화면이 변함
 
+**구체적 예시 (다크 모드 토글):**
+
+| 단계 | 코드 위치 | 역할 |
+|---|---|---|
+| 1️⃣ 이벤트 감지 | `js/script.js:55` `themeToggle.addEventListener('click', toggleTheme)` | 버튼 클릭 감지 |
+| 2️⃣ 상태 변경 | `js/script.js:60` `state.isDarkMode = !state.isDarkMode;` | 다크 모드 ON/OFF 전환 |
+| 3️⃣ DOM 업데이트 | `js/script.js:63` `document.documentElement.classList.add('dark');` | HTML에 'dark' 클래스 추가 |
+| 4️⃣ 화면 변경 | `css/style.css:15` `html.dark { --bg-color: #0f172a; }` | CSS 변수로 배경색 변경 |
+
+**또 다른 예시 (햄버거 메뉴):**
+
+| 단계 | 코드 위치 | 역할 |
+|---|---|---|
+| 1️⃣ 이벤트 감지 | `js/script.js:72` `hamburger.addEventListener('click', toggleMenu)` | 메뉴 버튼 클릭 감지 |
+| 2️⃣ 상태 변경 | `js/script.js:76` `state.isMenuOpen = !state.isMenuOpen;` | 메뉴 열기/닫기 전환 |
+| 3️⃣ DOM 업데이트 | `js/script.js:78` `navMenu.classList.toggle('active');` | 메뉴에 'active' 클래스 추가/제거 |
+| 4️⃣ 화면 변경 | `css/style.css:280` `.nav-menu.active { display: block; }` | CSS로 메뉴 표시/숨김 |
+
+
 ### 2. 비동기 처리 (fetch & async/await)
 ```javascript
 async function fetchProjects() {
@@ -70,6 +89,41 @@ async function fetchProjects() {
     const repos = await response.json(); // 데이터 파싱
     // 화면 업데이트
 }
+**상태별 UI 흐름 (GitHub API 연동 예시):**
+
+| 상태 | UI 표시 | 코드 위치 |
+|---|---|---|
+| 🔄 로딩 중 | "로딩 중..." 스피너 | `js/script.js:135` `projectsContainer.innerHTML = '<div class="loading">로딩 중...</div>';` |
+| ✅ 성공 | 프로젝트 카드 리스트 | `js/script.js:150` `projectsContainer.innerHTML = repos.filter(...).map(repo => ...)` |
+| ❌ 에러 | "프로젝트를 불러올 수 없습니다" + 재시도 버튼 | `js/script.js:160` `.innerHTML = '<div class="error-state">...' ` |
+| 📭 빈 상태 | "표시할 프로젝트가 없습니다" | `js/script.js:145` `projectsContainer.innerHTML = '<div class="empty-state">...'` |
+
+**작동 원리:**
+```javascript
+try {
+    // 1. 로딩 상태 표시
+    projectsContainer.innerHTML = '<div class="loading">로딩 중...</div>';
+    
+    // 2. API 요청
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(...);
+    
+    const repos = await response.json();
+    
+    // 3. 데이터 없으면 빈 상태 표시
+    if (repos.length === 0) {
+        projectsContainer.innerHTML = '<div class="empty-state">...</div>';
+        return;
+    }
+    
+    // 4. 성공 상태: 카드 렌더링
+    projectsContainer.innerHTML = repos.map(repo => `<div>...</div>`).join('');
+    
+} catch (error) {
+    // 5. 에러 상태 표시
+    projectsContainer.innerHTML = '<div class="error-state">...</div>';
+}
+
 ### 3. Flexbox vs Grid - 선택 기준
 
 이 프로젝트에서 두 레이아웃 방식을 구분해 사용했습니다:
