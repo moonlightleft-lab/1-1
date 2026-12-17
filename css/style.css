@@ -7,6 +7,13 @@
     --border-color: #e2e8f0;
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     --transition: all 0.3s ease;
+    
+    /* 폰트 변수 */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-size-base: 1rem;
+    --font-size-large: 1.5rem;
+    --font-size-xl: 2rem;
+    --line-height: 1.6;
 }
 
 /* 다크 모드 CSS 변수 */
