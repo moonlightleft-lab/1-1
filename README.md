@@ -18,37 +18,14 @@ https://moonlightleft-lab.github.io/1-1/
 
 ## ✨ 주요 기능
 
-### 1. 반응형 디자인
-- 모바일, 태블릿, 데스크톱 모두 최적화
-- 모바일에서 햄버거 메뉴 활성화
-
-### 2. 다크 모드
-- 🌙 버튼으로 테마 전환
-- localStorage에 설정 저장 (새로고침 후에도 유지)
-
-### 3. 부드러운 스크롤
-- 네비게이션 메뉴 클릭 시 부드럽게 이동
-- 스크롤 애니메이션
-
-**구현 방식:**
-- 메뉴 클릭 → `window.scrollTo({ top: 0, behavior: 'smooth' });` 실행
-- IntersectionObserver로 화면에 나타나는 요소에 애니메이션 적용
-- 트리거: 요소가 화면의 20% 이상 보일 때
-
-
-### 4. GitHub API 연동
-- 본인의 GitHub 저장소 목록을 자동으로 가져옴
-- 프로젝트 카드에 별 개수, 포크 수 표시
-- 로딩/성공/에러/빈 상태 UI 처리
-
-### 5. 폼 유효성 검사
-- 이름, 이메일, 메시지 필드 검증
-- 이메일 형식 확인
-- 에러 메시지 표시
-
-### 6. 스크롤 탑 버튼
-- 300px 이상 스크롤 시 나타남
-- 클릭하면 맨 위로 부드럽게 이동
+| 기능 | 설명 |
+|---|---|
+| **반응형 디자인** | 모바일, 태블릿, 데스크톱 모두 최적화 / 모바일에서 햄버거 메뉴 활성화 |
+| **다크 모드** | 🌙 버튼으로 테마 전환 / localStorage에 설정 저장 (새로고침 후에도 유지) |
+| **부드러운 스크롤** | 네비게이션 메뉴 클릭 시 smooth 스크롤 이동 / IntersectionObserver로 애니메이션 |
+| **GitHub API 연동** | 본인 저장소 목록 자동 로드 / 별 개수, 포크 수 표시 / 로딩/성공/에러/빈 상태 UI |
+| **폼 유효성 검사** | 이름, 이메일, 메시지 필드 검증 / 이메일 형식 확인 / 에러 메시지 표시 |
+| **스크롤 탑 버튼** | 300px 이상 스크롤 시 나타남 / 클릭하면 맨 위로 부드럽게 이동 |
 
 ## 🛠 사용 기술
 
@@ -57,9 +34,6 @@ https://moonlightleft-lab.github.io/1-1/
 - **JavaScript (ES6+)** - 화살표 함수, async/await, 구조분해 할당
 - **GitHub API** - 저장소 데이터 조회
 - **GitHub Pages** - 배포
-
-## 📁 프로젝트 구조
-
 
 ## 🎯 배운 핵심 개념
 
@@ -96,13 +70,12 @@ async function fetchProjects() {
     // 화면 업데이트
 }
 **상태별 UI 흐름 (GitHub API 연동 예시):**
-
-| 상태 | UI 표시 | 코드 위치 |
+| 상태 | UI 표시 | 처리 |
 |---|---|---|
-| 🔄 로딩 중 | "로딩 중..." 스피너 | `js/script.js:135` `projectsContainer.innerHTML = '<div class="loading">로딩 중...</div>';` |
-| ✅ 성공 | 프로젝트 카드 리스트 | `js/script.js:150` `projectsContainer.innerHTML = repos.filter(...).map(repo => ...)` |
-| ❌ 에러 | "프로젝트를 불러올 수 없습니다" + 재시도 버튼 | `js/script.js:160` `.innerHTML = '<div class="error-state">...' ` |
-| 📭 빈 상태 | "표시할 프로젝트가 없습니다" | `js/script.js:145` `projectsContainer.innerHTML = '<div class="empty-state">...'` |
+| 🔄 로딩 중 | "로딩 중..." 스피너 | 요청 시작 시 표시 |
+| ✅ 성공 | 프로젝트 카드 리스트 | 데이터 렌더링 |
+| ❌ 에러 | "프로젝트를 불러올 수 없습니다" + 재시도 버튼 | HTTP 에러(403 등) 발생 시 |
+| 📭 빈 상태 | "표시할 프로젝트가 없습니다" | 데이터가 비어있을 때 |
 
 **작동 원리:**
 ```javascript
@@ -172,82 +145,6 @@ try {
 <footer>              <!-- 페이지 하단 -->
 </footer>
 
-
----
-
-## 추가 2: #13 Flexbox/Grid 선택 보강
-
-README.md의 **"### 3. Flexbox vs Grid" 섹션에 추가:**
-
-```markdown
-**이 프로젝트의 적용 사례:**
-
-```css
-/* 헤더 네비게이션 - Flexbox */
-header {
-    display: flex;
-    justify-content: space-between;  /* 양쪽 끝에 배치 */
-    align-items: center;             /* 수직 중앙 정렬 */
-}
-/* 결과: 로고 ←→ 메뉴 (한 줄, 양쪽 끝) */
-
-/* Projects 카드 - Grid */
-#projects-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    /* 결과: 화면 크기에 따라 자동으로 1열, 2열, 3열로 배치 */
-}
-
-
----
-
-## 추가 3: #11 에러 처리 설명
-
-README.md의 **"### 2. 비동기 처리" 섹션에 추가:**
-
-```markdown
-**응답 실패 vs 예외 처리의 차이:**
-
-```javascript
-// 응답 실패: HTTP 상태 코드가 4xx, 5xx인 경우
-const response = await fetch(url);
-if (!response.ok) {  // 200번대가 아니면
-    throw new Error(`HTTP 에러! 상태: ${response.status}`);  // 403 레이트 리밋 등
-}
-
-// 예외 처리: 네트워크 오류, JSON 파싱 실패 등
-try {
-    // ...
-} catch (error) {  // 위의
-
-### 5. 이벤트 리스너 분리와 관리
-
-**왜 각 기능별로 리스너를 분리했을까?**
-
-```javascript
-// ✅ 좋은 방식: 각 기능별로 명확하게 분리
-themeToggle.addEventListener('click', toggleTheme);        // 다크 모드
-hamburger.addEventListener('click', toggleMenu);           // 햄버거 메뉴
-scrollTopBtn.addEventListener('click', scrollToTop);       // 스크롤 탑
-window.addEventListener('scroll', handleScroll);           // 스크롤 이벤트
-
-// ❌ 나쁜 방식: 모두 한곳에 뭉쳐있으면
-document.addEventListener('click', (e) => {
-    if (e.target === themeToggle) { ... }
-    if (e.target === hamburger) { ... }
-    if (e.target === scrollTopBtn) { ... }
-    // 복잡하고 버그 찾기 어려움
-});
-
-
-3. 상태 관리
-let isDarkMode = localStorage.getItem('theme') === 'dark';
-// 상태 저장 → localStorage에 기록 → 다음 방문 시 복원
-복사
-4. DOM 조작
-document.querySelector('.hamburger').addEventListener('click', toggleMenu);
-navMenu.classList.toggle('active');  // 클래스 추가/제거로 스타일 변경
-복사
 
 ## 📱 모바일 퍼스트 설계
 
