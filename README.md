@@ -142,6 +142,78 @@ try {
 - 한 방향 정렬만 필요? → Flexbox
 - 가로×세로 모두 조정해야 함? → Grid
 
+### 4. HTML 시맨틱 구조
+
+**왜 시맨틱 태그를 사용할까?**
+- 검색 엔진이 페이지 의미를 이해하기 쉬움 (SEO)
+- 화면 읽기 프로그램(스크린 리더)이 웹사이트 구조를 파악 가능 (접근성)
+- 개발자가 코드 의도를 한눈에 파악 가능 (유지보수)
+
+**이 프로젝트의 구조:**
+```html
+<header>              <!-- 페이지 상단 영역 -->
+  <nav>               <!-- 네비게이션 메뉴 -->
+    <a href="#hero">Home</a>
+  </nav>
+</header>
+
+<main>                <!-- 주요 콘텐츠 영역 -->
+  <section id="hero">           <!-- 각 섹션 -->
+  <section id="about">
+  <section id="projects">
+</main>
+
+<footer>              <!-- 페이지 하단 -->
+</footer>
+
+
+---
+
+## 추가 2: #13 Flexbox/Grid 선택 보강
+
+README.md의 **"### 3. Flexbox vs Grid" 섹션에 추가:**
+
+```markdown
+**이 프로젝트의 적용 사례:**
+
+```css
+/* 헤더 네비게이션 - Flexbox */
+header {
+    display: flex;
+    justify-content: space-between;  /* 양쪽 끝에 배치 */
+    align-items: center;             /* 수직 중앙 정렬 */
+}
+/* 결과: 로고 ←→ 메뉴 (한 줄, 양쪽 끝) */
+
+/* Projects 카드 - Grid */
+#projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* 결과: 화면 크기에 따라 자동으로 1열, 2열, 3열로 배치 */
+}
+
+
+---
+
+## 추가 3: #11 에러 처리 설명
+
+README.md의 **"### 2. 비동기 처리" 섹션에 추가:**
+
+```markdown
+**응답 실패 vs 예외 처리의 차이:**
+
+```javascript
+// 응답 실패: HTTP 상태 코드가 4xx, 5xx인 경우
+const response = await fetch(url);
+if (!response.ok) {  // 200번대가 아니면
+    throw new Error(`HTTP 에러! 상태: ${response.status}`);  // 403 레이트 리밋 등
+}
+
+// 예외 처리: 네트워크 오류, JSON 파싱 실패 등
+try {
+    // ...
+} catch (error) {  // 위의
+
 3. 상태 관리
 let isDarkMode = localStorage.getItem('theme') === 'dark';
 // 상태 저장 → localStorage에 기록 → 다음 방문 시 복원
