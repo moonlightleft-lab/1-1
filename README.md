@@ -9,17 +9,30 @@
 
 ## 📑 목차
 
-1. [프로젝트 소개](#-프로젝트-소개)
-2. [주요 기능](#-주요-기능)
-3. [사용 기술 & 개발 환경](#-사용-기술--개발-환경)
-4. [폴더 구조](#-폴더-구조)
-5. [기준값 정리](#-기준값-정리)
-6. [HTML 설계](#-html-설계)
-7. [CSS 설계](#-css-설계)
-8. [JavaScript 설계](#-javascript-설계)
-9. [요구사항 체크리스트](#-요구사항-체크리스트)
-10. [커스터마이징](#-커스터마이징)
-11. [스크린샷](#-스크린샷)
+1. [용어 및 개념설명 바로가기](#용어-및-개념설명-바로가기)
+2. [프로젝트 소개](#-프로젝트-소개)
+3. [주요 기능](#-주요-기능)
+4. [사용 기술 & 개발 환경](#-사용-기술--개발-환경)
+5. [폴더 구조](#-폴더-구조)
+6. [기준값 정리](#-기준값-정리)
+7. [HTML 설계](#-html-설계)
+8. [CSS 설계](#-css-설계)
+9. [JavaScript 설계](#-javascript-설계)
+10. [요구사항 체크리스트](#-요구사항-체크리스트)
+11. [커스터마이징](#-커스터마이징)
+12. [보너스 과제](#-보너스-과제)
+13. [스크린샷](#-스크린샷)
+
+---
+
+## 용어 및 개념설명 바로가기
+
+| 개념 | README 위치 |
+|---|---|
+| 이벤트 → 상태 변경 → 화면 업데이트 흐름 | [DOM 선택 → 이벤트 연결 흐름](#1-dom-선택--이벤트-연결-흐름), [상태 → 렌더링 흐름](#4-상태--렌더링-흐름-핸들러--state--렌더-함수) |
+| `async/await`와 `try/catch`로 성공·실패 분기 | [응답 판정 순서](#응답-판정-순서) |
+| `map`, `filter`로 GitHub 데이터를 카드로 변환 | [데이터 → 카드 변환 과정](#데이터--카드-변환-과정), [ES6+ 문법 & 배열 메서드](#2-es6-문법--배열-메서드) |
+| Flexbox와 Grid의 적용 위치와 선택 이유 | [Flexbox vs Grid 선택 근거](#4-flexbox-vs-grid-선택-근거) |
 
 ---
 
@@ -614,6 +627,118 @@ GitHub API 원본 (저장소마다 필드 수십 개)
 
 ---
 
+## ✅ 요구사항 체크리스트
+
+미션의 기능 요구사항과 구현 위치입니다.
+
+### 프로젝트 기본 구성
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| `index.html`, `css/`, `js/`, `images/` 분리 | ✅ | [폴더 구조](#-폴더-구조) |
+| 외부 스타일시트·JS 파일 연결 | ✅ | `<link rel="stylesheet">`, `<script defer>` |
+| VS Code + Live Server 개발 환경 | ✅ | [사용 기술 & 개발 환경](#-사용-기술--개발-환경) |
+
+### HTML 구조
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| 시맨틱 태그 (`header`, `nav`, `main`, `section`, `article`, `footer`) | ✅ | `article`은 프로젝트 카드로 JS가 생성 |
+| Hero (인사말, CTA 버튼) | ✅ | `#hero` – 인사말 + "프로젝트 보기" / "연락하기" |
+| About (자기소개, 프로필 이미지) | ✅ | `#about` – `images/profile.jpg` |
+| Skills (기술 스택 목록) | ✅ | `#skills` – `.skills-list` |
+| Projects (GitHub API 연동 카드) | ✅ | `#projects` – `#projects-container` |
+| Contact (문의 폼) | ✅ | `#contact` – `#contact-form` |
+| Footer (저작권, 소셜 링크) | ✅ | `footer` – 저작권 + GitHub / LinkedIn |
+| 네비게이션 앵커 링크 | ✅ | `#hero`, `#about`, `#skills`, `#projects`, `#contact` |
+| 모든 이미지에 의미 있는 `alt` | ✅ | `alt="프로필 사진"` |
+| `<label>` for-id 연결 | ✅ | `name`, `email`, `message` |
+
+### CSS 스타일링
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| 외부 스타일시트 `css/style.css` | ✅ | |
+| CSS 변수(`:root`)로 색상·폰트·간격 정의 | ✅ | [CSS 변수](#1-css-변수-라이트-root--다크-data-themedark) |
+| 다크 모드 변수 `[data-theme="dark"]` | ✅ | 같은 변수 이름에 값만 덮어쓰기 |
+| 네비게이션 Flexbox (로고 왼쪽, 메뉴 오른쪽) | ✅ | `nav { justify-content: space-between; }` |
+| Projects 카드 Grid (`auto-fit`, `minmax`) | ✅ | `#projects-container` |
+| 모바일 퍼스트 | ✅ | [모바일 퍼스트 작성 순서](#2-모바일-퍼스트-작성-순서) |
+| 브레이크포인트 768px / 1024px | ✅ | `@media (min-width: 768px)`, `@media (min-width: 1024px)` |
+| 모바일에서 메뉴 숨김 + 햄버거 버튼 | ✅ | 768px 미만 |
+| 버튼·카드 hover + `transition` | ✅ | `.btn:hover`, `.project-card:hover` |
+| 카드 `box-shadow` | ✅ | `.project-card` |
+
+### JavaScript 기초
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| `defer`로 연결 | ✅ | `<script defer src="js/script.js">` |
+| `var` 없이 `const`, `let`만 사용 | ✅ | 전체 코드에 `var` 없음 |
+| HTML `onclick` 없이 `addEventListener` | ✅ | `attachEventListeners()`에서 일괄 등록 |
+| `querySelector`, `querySelectorAll` | ✅ | [DOM 선택 → 이벤트 연결 흐름](#1-dom-선택--이벤트-연결-흐름) |
+| `textContent`, `innerHTML` | ✅ | 테마 아이콘·에러 문구 / Projects 영역 |
+| `classList.add`, `remove`, `toggle` | ✅ | 애니메이션 / 성공 메시지 / 메뉴·헤더·폼 |
+| `click`, `submit`, `scroll`, `input` 이벤트 | ✅ | `focusout`도 함께 사용 |
+| `event.preventDefault()` | ✅ | `handleFormSubmit()` |
+
+### 인터랙션
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| 햄버거 메뉴 토글 (`classList.toggle('active')`) | ✅ | `toggleMenu()` → `renderMenu()` |
+| 부드러운 스크롤 | ✅ | `html { scroll-behavior: smooth; }` |
+| 스크롤 탑 버튼 (300px) | ✅ | `handleScroll()`, `scrollToTop()` |
+| 네비게이션 스타일 변경 (60px) | ✅ | `handleScroll()` → `header.scrolled` |
+| 다크 모드 + `localStorage` 유지 | ✅ | `toggleTheme()` → `renderTheme()` |
+| 스크롤 애니메이션 (threshold 0.2) | ✅ | `initScrollAnimation()` |
+| 문의 폼 (이름, 이메일, 메시지) | ✅ | `#contact-form` |
+| 필수값 검증 | ✅ | `validateName()`, `validateEmail()`, `validateMessage()` |
+| 이메일 형식 검증 | ✅ | `EMAIL_REGEX` |
+| 입력 필드 근처 에러 메시지 | ✅ | `#name-error` 등, `renderFieldError()` |
+| 제출 시 `preventDefault()` + 성공 메시지 | ✅ | `handleFormSubmit()` → `renderFormSuccess()` |
+
+### ES6+ 문법 & 배열 메서드
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| 화살표 함수 | ✅ | `filter`, `map`, `forEach` 콜백 등 |
+| 템플릿 리터럴로 HTML 생성 | ✅ | `createProjectCard()`, `renderProjects()` |
+| 구조분해 할당 | ✅ | `const { id, value } = event.target` 등 |
+| `map` – GitHub 데이터를 카드로 변환 | ✅ | `toProjects()`, `state.projects.map(createProjectCard)` |
+| `filter` – 조건에 맞는 프로젝트만 표시 | ✅ | 포크 저장소 제외 |
+| `forEach` – 배열 순회 | ✅ | 애니메이션 대상 등록, 폼 에러 초기화 |
+
+### 비동기 처리 & API 연동
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| `fetch` + `async/await` | ✅ | `fetchRepos()`, `loadProjects()` |
+| 엔드포인트 `https://api.github.com/users/{아이디}/repos` | ✅ | `GITHUB_USERNAME` = `moonlightleft-lab` |
+| 로딩 상태 (스피너 / "로딩 중...") | ✅ | |
+| 성공 상태 (카드 리스트) | ✅ | |
+| 에러 상태 ("프로젝트를 불러올 수 없습니다" + 재시도 버튼) | ✅ | 원인 문구 함께 표시 |
+| 빈 상태 ("표시할 프로젝트가 없습니다") | ✅ | 포크 제외 후 0개일 때 |
+| `try/catch` 에러 처리 | ✅ | `loadProjects()` |
+| 레이트 리밋(403) 시 에러 UI | ✅ | `fetchRepos()`에서 403 먼저 판정 |
+
+### 상태 관리 패턴
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| "상태 → 렌더링" 흐름 3가지 이상 | ✅ | 5가지 – [상태 → 렌더링 흐름](#4-상태--렌더링-흐름-핸들러--state--렌더-함수) |
+
+### 배포와 제약 사항
+
+| 요구사항 | | 구현 |
+|---|---|---|
+| GitHub Pages 배포 | ✅ | https://moonlightleft-lab.github.io/1-1/ |
+| README (프로젝트 설명, 사용 기술, 배포 URL, 스크린샷) | ✅ | 이 문서 |
+| 외부 라이브러리 미사용 | ✅ | 순수 HTML / CSS / JavaScript |
+| 인라인 스타일(`style="..."`) 미사용 | ✅ | |
+
+---
+
 ## 🔧 커스터마이징
 
 ```javascript
@@ -630,6 +755,9 @@ const TYPING_SPEED = 100;                    // 타이핑 효과 글자 간격(m
 :root               { --primary-color: #2563eb; }  /* 라이트 모드 */
 [data-theme="dark"] { --primary-color: #60a5fa; }  /* 다크 모드 */
 ```
+
+---
+
 ## 🎁 보너스 과제
 | 과제 | 구현 여부 | 비고 |
 |---|---|---|
