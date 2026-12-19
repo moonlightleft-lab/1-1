@@ -229,6 +229,20 @@ section h2 {
     margin-bottom: var(--space-lg);
 }
 
+/* 타이핑 효과: 글자 뒤에 깜빡이는 커서 (JS가 .typing을 붙였다 뗌)
+   글자가 0개일 때도 커서가 한 줄을 차지해 아래 버튼이 들썩이지 않음 */
+#hero p.typing::after {
+    content: '|';
+    margin-left: 2px;
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
 /* 모바일: 버튼 세로 배치 */
 .cta-buttons {
     display: flex;

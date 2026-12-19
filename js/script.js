@@ -3,6 +3,7 @@ const GITHUB_USERNAME = 'moonlightleft-lab'; // 본인의 GitHub 사용자명으
 const HEADER_SCROLL_OFFSET = 60;             // 네비게이션 배경색이 바뀌는 스크롤 위치(px)
 const SCROLL_TOP_OFFSET = 300;               // 스크롤 탑 버튼이 나타나는 스크롤 위치(px)
 const REVEAL_THRESHOLD = 0.2;                // 스크롤 애니메이션: 요소가 20% 보이면 실행
+const TYPING_SPEED = 100;                    // 타이핑 효과: 한 글자가 나타나는 간격(ms)
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // ===== 상태 (STATE 객체로 중앙 관리) =====
@@ -41,6 +42,7 @@ const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 const scrollTopBtn = document.querySelector('.scroll-top');
 const header = document.querySelector('header');
+const heroSubtitle = document.querySelector('#hero p');
 const contactForm = document.querySelector('#contact-form');
 const projectsContainer = document.querySelector('#projects-container');
 const nameInput = document.querySelector('#name');
@@ -66,6 +68,7 @@ function init() {
     renderMenu();           // 메뉴 초기 상태 반영
     handleScroll();         // 새로고침 시 현재 스크롤 위치 반영
     initScrollAnimation();  // 스크롤 애니메이션 준비
+    startTyping();          // Hero 소개 문구 타이핑 효과
     attachEventListeners(); // 이벤트 연결 (한 번만)
     loadProjects();         // GitHub 프로젝트 불러오기
 }
@@ -166,6 +169,29 @@ function observeReveal(elements) {
         element.classList.add('reveal');
         revealObserver.observe(element);
     });
+}
+
+// 타이핑 효과: Hero 소개 문구를 한 글자씩 보여 주기
+function startTyping() {
+    // 움직임 줄이기 설정을 켠 사용자는 문구를 그대로 표시
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const fullText = heroSubtitle.textContent.trim(); // HTML에 적힌 원래 문구
+    if (!fullText) return;                             // 문구가 비어 있으면 실행하지 않음
+    heroSubtitle.setAttribute('aria-label', fullText); // 화면 낭독기는 완성된 문장을 읽음
+    heroSubtitle.classList.add('typing');              // 깜빡이는 커서 표시
+    heroSubtitle.textContent = '';
+
+    let index = 0;
+    const timer = setInterval(() => {
+        index += 1;
+        heroSubtitle.textContent = fullText.slice(0, index);
+
+        if (index === fullText.length) {
+            clearInterval(timer);                      // 다 쓰면 반복 중지
+            heroSubtitle.classList.remove('typing');   // 커서 숨김
+        }
+    }, TYPING_SPEED);
 }
 
 // ===== 6단계: GitHub API =====
